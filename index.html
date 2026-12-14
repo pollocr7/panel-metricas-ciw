@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusBI | Panel de Control Empresarial</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- jQuery desde CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">NB</div>
+        <div>
+          <h1>NexusBI</h1>
+          <span>Control Operativo</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Secciones del panel">
+        <button class="nav-btn active" data-view="ventas" type="button">
+          <span class="nav-dot"></span> Ventas
+        </button>
+        <button class="nav-btn" data-view="inventario" type="button">
+          <span class="nav-dot"></span> Inventario
+        </button>
+        <button class="nav-btn" data-view="empleados" type="button">
+          <span class="nav-dot"></span> Empleados
+        </button>
+      </nav>
+
+      <div class="shortcut-box">
+        <p class="shortcut-title">Atajos de teclado</p>
+        <ul>
+          <li><kbd>/</kbd> Buscar registro</li>
+          <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Cambiar vista</li>
+          <li><kbd>Esc</kbd> Limpiar filtro</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="btnToggleMenu" type="button" aria-label="Alternar menú">
+            ☰
+          </button>
+          <div>
+            <h2 id="viewTitle">Monitor de Ventas</h2>
+            <p id="viewSubtitle">Pasa el cursor o haz clic en las barras y filas para inspeccionar detalles.</p>
+          </div>
+        </div>
+
+        <div class="search-wrapper">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar (presiona '/' para enfocar)..."
+            autocomplete="off"
+          />
+          <span id="keyStatus" class="key-badge">Listo</span>
+        </div>
+      </header>
+
+      <!-- Tarjetas KPI superiores -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- Panel de detalle interactivo (se muestra con slideToggle / fadeIn) -->
+      <section class="inspector-card" id="inspectorCard" style="display: none;">
+        <div class="inspector-header">
+          <div>
+            <span class="inspector-tag" id="inspectorTag">DETALLE</span>
+            <h3 id="inspectorTitle">Selecciona un elemento</h3>
+          </div>
+          <button id="btnCloseInspector" class="btn-close" type="button">Cerrar ✕</button>
+        </div>
+        <p id="inspectorDescription"></p>
+        <div class="inspector-meta" id="inspectorMeta"></div>
+      </section>
+
+      <!-- Grid principal: Gráfico interactivo + Tabla filtrable -->
+      <section class="content-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Visualización Interactiva</h3>
+            <span class="hint-text" id="hoverPreview">Pasa el cursor sobre una barra</span>
+          </div>
+          <div class="bar-chart" id="barChart" role="region" aria-label="Gráfico de métricas"></div>
+          <button class="btn-secondary" id="btnToggleNotes" type="button">
+            Mostrar / ocultar nota ejecutiva
+          </button>
+          <div class="executive-note" id="executiveNote" style="display: none;">
+            <strong>Nota operativa:</strong> Los datos mostrados corresponden a una simulación empresarial para análisis de desempeño comercial, rotación de stock y productividad por área.
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header">
+            <h3>Registros Detallados</h3>
+            <span class="record-count" id="recordCount">0 registros</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead id="tableHead"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
